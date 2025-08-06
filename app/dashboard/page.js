@@ -121,8 +121,8 @@ export default function DarkSafeCityDashboard() {
         }).setView([33.6844, 73.0479], 13);
         
         // Dark theme tiles
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-          attribution: '© OpenStreetMap contributors © CARTO'
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '© OpenStreetMap contributors'
         }).addTo(map);
 
         cameras.forEach(camera => {
@@ -152,9 +152,9 @@ export default function DarkSafeCityDashboard() {
                   <span class="text-gray-400">Zone:</span>
                   <span class="text-blue-400">${camera.zone}</span>
                 </div>
-                <div class="flex justify-between">
+                <div class="flex justify-end">
                   <span class="text-gray-400">Status:</span>
-                  <span class="capitalize ${camera.status === 'active' ? 'text-green-400' : camera.status === 'warning' ? 'text-yellow-400' : 'text-red-400'}">${camera.status}</span>
+                  <span class="capitalize ${camera.status === 'active' ? 'text-green' : camera.status === 'warning' ? 'text-yellow' : 'text-red'}">${camera.status}</span>
                 </div>
                 <div class="flex justify-between">
                   <span class="text-gray-400">Quality:</span>
@@ -186,9 +186,9 @@ export default function DarkSafeCityDashboard() {
 
   const getAlertIcon = (type) => {
     switch(type) {
-      case 'critical': return <XCircle className="w-5 h-5 text-red-400" />;
-      case 'warning': return <AlertCircle className="w-5 h-5 text-yellow-400" />;
-      default: return <CheckCircle className="w-5 h-5 text-blue-400" />;
+      case 'critical': return <XCircle className="w-7 h-10 text-red-400" />;
+      case 'warning': return <AlertCircle className="w-7 h-10 text-yellow-400" />;
+      default: return <CheckCircle className="w-7 h-20 text-blue-400" />;
     }
   };
 
@@ -249,16 +249,17 @@ export default function DarkSafeCityDashboard() {
       } lg:translate-x-0 backdrop-blur-xl`}>
         
         {/* Logo Section */}
-        <div className="flex items-center justify-between p-6 border-b border-gray-700/50">
+       <div className="flex items-center justify-between p-6 bg-white border-b border-gray-200">
+
           <div className="flex items-center space-x-3">
             <div className="p-2 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl shadow-lg">
               <Shield className="w-7 h-7 text-white" />
             </div>
             <div>
-              <h1 className="text-xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+              <h1 className="text-xl font-bold text-black">
                 SafeCity Pro
               </h1>
-              <p className="text-xs text-gray-400">Security Command Center</p>
+              <p className="text-xs font-bold text-black">Security Command Center</p>
             </div>
           </div>
           <button 
@@ -269,36 +270,37 @@ export default function DarkSafeCityDashboard() {
           </button>
         </div>
 
-        {/* System Status Cards */}
-        <div className="p-6 space-y-4">
-          <div className="bg-gradient-to-r from-green-900/30 to-emerald-900/30 p-4 rounded-xl border border-green-500/20">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-medium text-green-300">System Status</span>
-              <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+       
+          <div className="p-6 space-y-4 text-white bg-white">
+
+            <div className="bg-white p-4 rounded-xl border border-green-500/20">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-sm font-medium text-gray-900">System Status</span>
+                <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+              </div>
+              <div className="text-2xl font-bold text-gray-900 mb-1">{stats.systemHealth}%</div>
+              <div className="w-full bg-gray-200 rounded-full h-2">
+                <div 
+            className="bg-gradient-to-r from-green-400 to-emerald-400 h-2 rounded-full transition-all duration-1000"
+            style={{ width: `${stats.systemHealth}%` }}
+                ></div>
+              </div>
             </div>
-            <div className="text-2xl font-bold text-white mb-1">{stats.systemHealth}%</div>
-            <div className="w-full bg-gray-700 rounded-full h-2">
-              <div 
-                className="bg-gradient-to-r from-green-500 to-emerald-400 h-2 rounded-full transition-all duration-1000"
-                style={{ width: `${stats.systemHealth}%` }}
-              ></div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div className="bg-white p-3 rounded-lg border border-gray-200">
+                <div className="text-xs text-gray-500 mb-1">Uptime</div>
+<div className="text-lg font-bold text-black">{stats.uptime}</div>
+              </div>
+              <div className="bg-white p-3 rounded-lg border border-gray-200">
+                <div className="text-xs text-gray-500 mb-1">Response</div>
+                <div className="text-lg font-bold  text-black">{stats.responseTime}</div>
+              </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div className="bg-gray-800/50 p-3 rounded-lg border border-gray-700/30">
-              <div className="text-xs text-gray-400 mb-1">Uptime</div>
-              <div className="text-lg font-bold text-blue-300">{stats.uptime}</div>
-            </div>
-            <div className="bg-gray-800/50 p-3 rounded-lg border border-gray-700/30">
-              <div className="text-xs text-gray-400 mb-1">Response</div>
-              <div className="text-lg font-bold text-purple-300">{stats.responseTime}</div>
-            </div>
-          </div>
-        </div>
-
-        {/* Navigation Menu */}
-        <nav className="px-6 space-y-2">
+          {/* Navigation Menu */}
+        <nav className="px-6 space-y-2 bg-white">
           {menuItems.map((item) => {
             const Icon = item.icon;
             return (
@@ -310,8 +312,8 @@ export default function DarkSafeCityDashboard() {
                 }}
                 className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-left transition-all duration-200 group ${
                   activeTab === item.id
-                    ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg shadow-blue-500/25'
-                    : 'text-gray-300 hover:bg-gray-700/50 hover:text-white'
+                    ? 'bg-white text-black shadow-lg shadow-blue-500/25'
+  : 'text-gray-300 hover:bg-gray-700/50 hover:text-white'
                 }`}
               >
                 <div className="flex items-center space-x-3">
@@ -343,8 +345,10 @@ export default function DarkSafeCityDashboard() {
               <div key={activity.id} className="flex items-start space-x-3 p-3 rounded-lg bg-gray-800/30 border border-gray-700/30 hover:bg-gray-700/30 transition-colors">
                 {getActivityIcon(activity.type)}
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm text-gray-300 font-medium">{activity.action}</p>
-                  <p className="text-xs text-gray-500 mt-1">{activity.time}</p>
+                  <p className="text-sm text-black
+                   font-medium">{activity.action}</p>
+                  <p className="text-xs text-black
+                   mt-1">{activity.time}</p>
                 </div>
               </div>
             ))}
@@ -353,11 +357,12 @@ export default function DarkSafeCityDashboard() {
 
         {/* Time Display */}
         <div className="absolute bottom-6 left-6 right-6">
-          <div className="bg-gradient-to-r from-gray-800 to-gray-700 p-4 rounded-xl border border-gray-600/30">
+        <div className="bg-white p-4 rounded-xl border border-gray-600/30">
+
             <div className="flex items-center justify-between">
               <div>
                 <div className="text-sm text-gray-400">Current Time</div>
-                <div className="text-lg font-mono font-bold text-white">
+                <div className="text-lg font-mono font-bold text-black">
                   {currentTime.toLocaleTimeString()}
                 </div>
               </div>
@@ -368,23 +373,19 @@ export default function DarkSafeCityDashboard() {
       </aside>
 
       {/* Main Content */}
-      <div className={`transition-all duration-300 ${sidebarOpen ? 'lg:ml-80' : ''}`}>
+      <div className={`transition-colors duration-300 ${sidebarOpen ? 'lg:ml-80' : ''}`}>
         {/* Top Header */}
-        <header className="bg-gray-900/80 backdrop-blur-xl border-b border-gray-700/50 sticky top-0 z-30">
-          <div className="px-4 sm:px-6 py-4">
+       <header className="bg-white backdrop-blur-xl border-b border-gray-700/50 sticky top-0 z-30">
+
+          <div className="px-4 sm:px-6 py-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-4">
-                <button
-                  onClick={() => setSidebarOpen(!sidebarOpen)}
-                  className="p-2 rounded-lg hover:bg-gray-700/50 transition-colors"
-                >
-                  <Menu className="w-5 h-5 text-gray-400" />
-                </button>
+             
                 <div>
-                  <h1 className="text-xl sm:text-2xl font-bold text-white capitalize">
-                    {activeTab === 'overview' ? 'Command Center' : activeTab}
+                  <h1 className="text-xl sm:text-2xl font-bold text-black  capitalize">
+                    {activeTab === 'overview' ? 'Real Command Center' : activeTab}
                   </h1>
-                  <p className="text-sm text-gray-400">Real-time security monitoring</p>
+                
                 </div>
               </div>
               
@@ -396,14 +397,14 @@ export default function DarkSafeCityDashboard() {
                     placeholder="Search..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-10 pr-4 py-2 w-64 bg-gray-800/50 border border-gray-600/50 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors text-white placeholder-gray-400"
+                    className="pl-10 pr-4 py-2 w-64 bg-white border border-gray-600/50 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors text-black placeholder-gray-400"
                   />
                 </div>
                 
                 <select
                   value={selectedFilter}
                   onChange={(e) => setSelectedFilter(e.target.value)}
-                  className="px-3 py-2 bg-gray-800/50 border border-gray-600/50 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm text-white"
+                  className="px-3 py-2 bg-gray-800/50 border bg-white rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm text-black"
                 >
                   <option value="all">All Alerts</option>
                   <option value="critical">Critical</option>
@@ -419,78 +420,75 @@ export default function DarkSafeCityDashboard() {
           </div>
         </header>
 
-        <main className="p-4 sm:p-6">
+        <main className="p-2 sm:p-2 bg-white">
+
           {activeTab === 'overview' && (
             <>
-              {/* Enhanced Dark Stats Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-6">
-                <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl shadow-xl p-6 border border-gray-700/50 hover:shadow-2xl transition-all duration-300 group">
-                  <div className="flex items-center justify-between">
+              {/* Enhanced White Stats Cards */}
+              <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-3 mb-4  ">
+
+                <div className="bg-white rounded-2xl shadow-xl p-6 border border-gray-200 hover:shadow-2xl transition-all duration-300 group">
+                  <div className="flex  items-center justify-between  ">
                     <div>
-                      <p className="text-sm font-medium text-gray-400 mb-2">Active Cameras</p>
-                      <p className="text-3xl font-bold text-green-400">{stats.activeCameras}</p>
-                      <p className="text-xs text-gray-500">of {stats.totalCameras} total</p>
+                      <p className="text-sm font-medium  text-gray-500 mb-1">Active Cameras</p>
+                      <p className="text-3xl font-bold text-gray-900">{stats.activeCameras}</p>
+                      <p className="text-xs text-gray-400">of {stats.totalCameras} total</p>
                     </div>
-                    <div className="p-3 bg-green-500/20 rounded-2xl group-hover:bg-green-500/30 transition-colors">
-                      <Camera className="w-8 h-8 text-green-400" />
+                    <div>
+                      <Camera className="w-8 h-8 text-green-500" />
                     </div>
                   </div>
-                  <div className="mt-4 w-full bg-gray-700 rounded-full h-2">
+                  <div className="mt-4 w-full bg-gray-100 rounded-full h-2">
                     <div 
-                      className="bg-gradient-to-r from-green-500 to-emerald-400 h-2 rounded-full transition-all duration-1000"
+                      className="bg-gradient-to-r from-green-400 to-emerald-400 h-2 rounded-full transition-all duration-1000"
                       style={{ width: `${(stats.activeCameras / stats.totalCameras) * 100}%` }}
                     ></div>
                   </div>
                 </div>
 
-                <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl shadow-xl p-6 border border-gray-700/50 hover:shadow-2xl transition-all duration-300 group">
+                <div className="bg-white rounded-2xl shadow-xl p-6 border border-gray-200 hover:shadow-2xl transition-all duration-300 group">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium text-gray-400 mb-2">Active Incidents</p>
-                      <p className="text-3xl font-bold text-red-400">{stats.activeIncidents}</p>
-                      <p className="text-xs text-gray-500">need attention</p>
+                      <p className="text-sm font-medium text-gray-500 mb-2">Active Incidents</p>
+                      <p className="text-3xl font-bold text-black">{stats.activeIncidents}</p>
+                      <p className="text-xs text-gray-400">need attention</p>
                     </div>
-                    <div className="p-3 bg-red-500/20 rounded-2xl group-hover:bg-red-500/30 transition-colors">
-                      <AlertTriangle className="w-8 h-8 text-red-400" />
+                    <div>
+                      <AlertTriangle className="w-8 h-8 text-red-500" />
                     </div>
                   </div>
                   <div className="mt-4 flex space-x-1">
                     {[...Array(stats.activeIncidents)].map((_, i) => (
-                      <div key={i} className="flex-1 h-2 bg-red-500 rounded-full animate-pulse"></div>
+                      <div key={i} className="flex-1 h-2 bg-red-400 rounded-full animate-pulse"></div>
                     ))}
                   </div>
                 </div>
 
-                <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl shadow-xl p-6 border border-gray-700/50 hover:shadow-2xl transition-all duration-300 group">
+                <div className="bg-white rounded-2xl shadow-xl p-6 border border-gray-200 hover:shadow-2xl transition-all duration-300 group">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium text-gray-400 mb-2">Resolved Today</p>
-                      <p className="text-3xl font-bold text-blue-400">{stats.resolvedToday}</p>
-                      <p className="text-xs text-gray-500">incidents closed</p>
+                      <p className="text-sm font-medium text-gray-500 mb-2">Resolved Today</p>
+                      <p className="text-3xl font-bold text-black">{stats.resolvedToday}</p>
+                      <p className="text-xs text-gray-400">incidents closed</p>
                     </div>
-                    <div className="p-3 bg-blue-500/20 rounded-2xl group-hover:bg-blue-500/30 transition-colors">
-                      <Activity className="w-8 h-8 text-blue-400" />
+                    <div>
                     </div>
                   </div>
-                  <div className="mt-4 text-sm text-green-400 font-medium flex items-center">
-                    <TrendingUp className="w-4 h-4 mr-1" />
-                    ↑ 12% from yesterday
-                  </div>
+            
                 </div>
 
-                <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl shadow-xl p-6 border border-gray-700/50 hover:shadow-2xl transition-all duration-300 group">
+                <div className="bg-white rounded-2xl shadow-xl p-6 border border-gray-200 hover:shadow-2xl transition-all duration-300 group">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium text-gray-400 mb-2">Data Processed</p>
-                      <p className="text-3xl font-bold text-purple-400">{stats.dataProcessed}</p>
-                      <p className="text-xs text-gray-500">today</p>
+                      <p className="text-sm font-medium text-gray-500 mb-2">Data Processed</p>
+                      <p className="text-3xl font-bold text-black">{stats.dataProcessed}</p>
+                      <p className="text-xs text-gray-400">today</p>
                     </div>
-                    <div className="p-3 bg-purple-500/20 rounded-2xl group-hover:bg-purple-500/30 transition-colors">
-                      <BarChart3 className="w-8 h-8 text-purple-400" />
+                    <div>
                     </div>
                   </div>
-                  <div className="mt-4 w-full bg-gray-700 rounded-full h-2">
-                    <div className="bg-gradient-to-r from-purple-500 to-pink-400 h-2 rounded-full w-4/5 transition-all duration-1000"></div>
+                  <div className="mt-4 w-full bg-gray-100 rounded-full h-2">
+                    <div className="bg-gradient-to-r from-purple-400 to-pink-400 h-2 rounded-full w-4/5 transition-all duration-1000"></div>
                   </div>
                 </div>
               </div>
@@ -500,10 +498,11 @@ export default function DarkSafeCityDashboard() {
                 {/* Enhanced Dark Map Section */}
                 <div className="xl:col-span-2">
                   <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl shadow-xl border border-gray-700/50 overflow-hidden">
-                    <div className="p-6 bg-gradient-to-r from-gray-800/50 to-gray-700/50 border-b border-gray-700/50">
+                    <div className="p-6 bg-white text-black border-b border-gray-200">
+
                       <div className="flex items-center justify-between">
                         <div>
-                          <h2 className="text-xl font-bold text-white">Live Camera Network</h2>
+                          <h2 className="text-xl font-bold text-black">Live Camera Network</h2>
                           <p className="text-sm text-gray-400 mt-1">Real-time monitoring across all zones</p>
                         </div>
                         <div className="flex items-center space-x-3 text-sm">
@@ -524,7 +523,7 @@ export default function DarkSafeCityDashboard() {
                     </div>
                     <div className="relative">
                       <div ref={mapRef} className="w-full h-96"></div>
-                      <div className="absolute top-4 right-4 bg-gray-800/90 backdrop-blur-sm rounded-lg shadow-lg p-2 border border-gray-600/50">
+                      <div className="absolute top-4 right-4 bg-gray-800/90 backdrop-blur-sm rounded-lg shadow-lg p-2  border-gray-600/50">
                         <button className="p-2 hover:bg-gray-700/50 rounded-md transition-colors">
                           <Eye className="w-4 h-4 text-gray-300" />
                         </button>
@@ -537,19 +536,19 @@ export default function DarkSafeCityDashboard() {
                 <div className="space-y-6">
                   {/* Smart Alerts Panel */}
                   <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl shadow-xl border border-gray-700/50">
-                    <div className="p-6 bg-gradient-to-r from-red-900/20 to-orange-900/20 border-b border-gray-700/50">
+                    <div className="p-6 bg-white ">
                       <div className="flex items-center justify-between">
-                        <h2 className="text-xl font-bold text-white">Critical Alerts</h2>
+                        <h2 className="text-xl font-bold text-black">Critical Alerts</h2>
                         <span className="bg-red-500/20 text-red-300 px-3 py-1 rounded-full text-xs font-bold border border-red-500/30">
                           {filteredAlerts.filter(a => !a.resolved).length} Active
                         </span>
                       </div>
                     </div>
-                    <div className="p-6 space-y-3 max-h-96 overflow-y-auto">
+                    <div className="p-6 space-y-3 max-h-96 overflow-y-auto overflow-x-hidden bg-white">
                       {filteredAlerts.length === 0 ? (
                         <div className="text-center py-8">
                           <CheckCircle className="w-12 h-12 text-green-400 mx-auto mb-3" />
-                          <p className="text-gray-400">No alerts match your search</p>
+                          <p className="text-black">No alerts match your search</p>
                         </div>
                       ) : (
                         filteredAlerts.map((alert) => (
@@ -565,13 +564,13 @@ export default function DarkSafeCityDashboard() {
                                   {getAlertIcon(alert.type)}
                                   <div className="flex-1 min-w-0">
                                     <div className="flex items-center space-x-2 mb-1">
-                                      <h3 className="font-bold text-white text-sm">{alert.title}</h3>
+                                      <h3 className="font-bold text-black text-sm">{alert.title}</h3>
                                       <span className={getPriorityBadge(alert.priority)}>
                                         {alert.priority}
                                       </span>
                                     </div>
-                                    <p className="text-sm text-gray-300 mb-2">{alert.message}</p>
-                                    <div className="flex items-center space-x-4 text-xs text-gray-500">
+                                    <p className="text-sm text-black mb-2">{alert.message}</p>
+                                    <div className="flex items-center space-x-4 text-xs text-black">
                                       <span className="flex items-center">
                                         <MapPin className="w-3 h-3 mr-1" />
                                         {alert.location}
@@ -631,7 +630,7 @@ export default function DarkSafeCityDashboard() {
                   {/* Enhanced Camera Details */}
                   {selectedCamera && (
                     <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl shadow-xl border border-gray-700/50">
-                      <div className="p-6 bg-gradient-to-r from-green-900/20 to-emerald-900/20 border-b border-gray-700/50">
+                      <div className="p-6 bg-white">
                         <h2 className="text-xl font-bold text-white">Live Camera Feed</h2>
                       </div>
                       <div className="p-6">
@@ -649,7 +648,7 @@ export default function DarkSafeCityDashboard() {
                               )}
                               <div className={`w-3 h-3 rounded-full ${
                                 selectedCamera.status === 'active' ? 'bg-green-400 animate-pulse' :
-                                selectedCamera.status === 'warning' ? 'bg-yellow-400' : 'bg-red-400'
+                                selectedCamera.status === 'warning' ? 'bg-yellow-400' : 'bg-red'
                               }`}></div>
                               <span className="text-sm capitalize font-medium text-gray-300">
                                 {selectedCamera.status}
@@ -709,17 +708,17 @@ export default function DarkSafeCityDashboard() {
 
                   {/* Quick Actions with Dark Theme */}
                   <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl shadow-xl border border-gray-700/50">
-                    <div className="p-6 bg-gradient-to-r from-purple-900/20 to-pink-900/20 border-b border-gray-700/50">
-                      <h2 className="text-xl font-bold text-white">System Controls</h2>
+                    <div className="p-6 bg-white">
+                      <h2 className="text-xl font-bold text-black">System Controls</h2>
                     </div>
-                    <div className="p-6 grid grid-cols-1 gap-3">
+                    <div className="p-6 grid grid-cols-1 gap-3 bg-white">
                       <button className="flex items-center space-x-3 p-4 rounded-xl border-2 border-dashed border-gray-600/50 hover:border-blue-400/50 hover:bg-blue-500/10 transition-all group">
                         <div className="p-2 bg-blue-500/20 rounded-lg group-hover:bg-blue-500/30 transition-colors">
                           <Plus className="w-5 h-5 text-blue-400" />
                         </div>
                         <div className="text-left">
-                          <h3 className="font-bold text-white text-sm">Add Camera</h3>
-                          <p className="text-xs text-gray-400">Install new monitoring point</p>
+                          <h3 className="font-bold text-black text-sm">Add Camera</h3>
+                          <p className="text-xs text-black">Install new monitoring point</p>
                         </div>
                       </button>
                       
@@ -728,8 +727,8 @@ export default function DarkSafeCityDashboard() {
                           <Users className="w-5 h-5 text-green-400" />
                         </div>
                         <div className="text-left">
-                          <h3 className="font-bold text-white text-sm">User Management</h3>
-                          <p className="text-xs text-gray-400">Control access permissions</p>
+                          <h3 className="font-bold text-black text-sm">User Management</h3>
+                          <p className="text-xs text-black">Control access permissions</p>
                         </div>
                       </button>
                       
@@ -738,8 +737,8 @@ export default function DarkSafeCityDashboard() {
                           <BarChart3 className="w-5 h-5 text-purple-400" />
                         </div>
                         <div className="text-left">
-                          <h3 className="font-bold text-white text-sm">Analytics Report</h3>
-                          <p className="text-xs text-gray-400">View detailed insights</p>
+                          <h3 className="font-bold text-black text-sm">Analytics Report</h3>
+                          <p className="text-xs text-black">View detailed insights</p>
                         </div>
                       </button>
                     </div>

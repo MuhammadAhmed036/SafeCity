@@ -2,7 +2,7 @@
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './globals.css';
 export const metadata = {
-  title: 'Blogs',
+  title: 'Dashboard Today',
 };
 
 export default function RootLayout({ children }) {
